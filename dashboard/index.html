@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasima Supplier Invoice Report</title>
+<meta name="claude:search" content="Interactive report of Nasima Perfumes' supplier invoice line items (2016-2021). Filter by invoice date range, toggle whether repeated/duplicate invoice scans are counted, and browse a sortable, searchable product list with total quantities and spend. Looks like a financial reporting dashboard with summary tiles, tables and a data-quality panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette */
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-2: #faf8f3;
+    --text: #1d1b17;
+    --muted: #70695b;
+    --border: #e4ded2;
+    --accent: #0e6b64;
+    --accent-ink: #063f3b;
+    --accent-soft: #e2f0ee;
+    --warn: #9a5b12;
+    --warn-soft: #fbead2;
+    --dup: #a3321f;
+    --dup-soft: #fbe6e1;
+    --ok: #1f7a42;
+    color-scheme: light;
+    /* type */
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #161511;
+      --surface: #1f1e19;
+      --surface-2: #26241e;
+      --text: #ece7db;
+      --muted: #a79d88;
+      --border: #38352a;
+      --accent: #5cc2b8;
+      --accent-ink: #d6f3ef;
+      --accent-soft: #233c39;
+      --warn: #e3a84f;
+      --warn-soft: #3a2c15;
+      --dup: #e8897a;
+      --dup-soft: #3c2320;
+      --ok: #6cc98f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #161511;
+    --surface: #1f1e19;
+    --surface-2: #26241e;
+    --text: #ece7db;
+    --muted: #a79d88;
+    --border: #38352a;
+    --accent: #5cc2b8;
+    --accent-ink: #d6f3ef;
+    --accent-soft: #233c39;
+    --warn: #e3a84f;
+    --warn-soft: #3a2c15;
+    --dup: #e8897a;
+    --dup-soft: #3c2320;
+    --ok: #6cc98f;
+    color-scheme: dark;
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection{ background: var(--accent-soft); }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  header.page-head{
+    display:flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  header.page-head h1{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    margin: 0 0 4px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  header.page-head p{
+    margin: 0;
+    color: var(--muted);
+    max-width: 62ch;
+    font-size: 0.95rem;
+  }
+  .head-meta{
+    text-align: right;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .head-meta strong{ color: var(--text); }
+
+  /* controls */
+  .controls{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    align-items: flex-end;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .ctrl-group{ display:flex; flex-direction:column; gap:6px; }
+  .ctrl-group label{
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .date-row{ display:flex; align-items:center; gap:8px; }
+  .date-row span{ color: var(--muted); font-size: 0.85rem; }
+  input[type="date"], input[type="search"]{
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  input[type="date"]:focus, input[type="search"]:focus, select:focus, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  select{
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    max-width: 220px;
+  }
+  .reset-link{
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 7px 0;
+  }
+  .dup-toggle{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .dup-toggle input{ width: 17px; height: 17px; accent-color: var(--dup); cursor:pointer; }
+  .dup-toggle .dup-label{ font-size: 0.86rem; font-weight: 600; }
+  .dup-toggle .dup-sub{ font-size: 0.78rem; color: var(--muted); display:block; font-weight:400; }
+
+  /* summary cards */
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .card .label{
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card .value{
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .card.accent{ background: var(--accent-soft); border-color: transparent; }
+  .card.accent .value{ color: var(--accent-ink); }
+
+  .dup-banner[hidden]{ display:none; }
+  .dup-banner{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--dup-soft);
+    border: 1px solid color-mix(in srgb, var(--dup) 35%, transparent);
+    color: var(--dup);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+  }
+  .dup-banner strong{ font-variant-numeric: tabular-nums; }
+  .dup-banner button{
+    margin-left: auto;
+    background: none;
+    border: 1px solid currentColor;
+    color: inherit;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  section.panel{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .panel-head{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .panel-head h2{
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .panel-head .sub{ font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .panel-body{ padding: 16px 20px 20px; }
+
+  .table-scroll{ overflow-x: auto; }
+  table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  thead th{
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    text-align: left;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  thead th.num, td.num{ text-align: right; font-variant-numeric: tabular-nums; }
+  thead th .arrow{ opacity: 0.4; margin-left: 4px; font-size: 0.7em; }
+  thead th.sorted .arrow{ opacity: 1; color: var(--accent); }
+  tbody td{
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:last-child td{ border-bottom: none; }
+  tbody tr:hover{ background: var(--surface-2); }
+  td.rank{ color: var(--muted); font-variant-numeric: tabular-nums; width: 2.2em; }
+  .scroll-area{ max-height: 520px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .scroll-area table thead th{ background: var(--surface); }
+
+  .search-box{ position: relative; }
+  .search-box input{ width: 240px; }
+
+  .pill{
+    display:inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  .pill.warn{ background: var(--warn-soft); color: var(--warn); }
+  .pill.dup{ background: var(--dup-soft); color: var(--dup); }
+
+  details.dup-explain{
+    margin-top: 2px;
+  }
+  details.dup-explain summary{
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--accent);
+    list-style: none;
+  }
+  details.dup-explain summary::-webkit-details-marker{ display:none; }
+  details.dup-explain summary::before{ content: "▸ "; }
+  details.dup-explain[open] summary::before{ content: "▾ "; }
+  .dup-list{
+    margin-top: 10px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+  .dup-row{
+    display:grid;
+    grid-template-columns: 1.6fr 1fr 1fr 0.6fr;
+    gap: 10px;
+    padding: 7px 10px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    align-items: center;
+  }
+  .dup-row .mono{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .dup-row-head{
+    display:grid;
+    grid-template-columns: 1.6fr 1fr 1fr 0.6fr;
+    gap: 10px;
+    padding: 0 10px;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  footer.note{
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  th.check-head, td.check{ width: 34px; text-align: center; }
+  .supplier-check, #supplierCheckAll{ width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+  .supplier-name, .invoice-name{ cursor: pointer; }
+  .supplier-name:hover, .invoice-name:hover{ color: var(--accent); }
+  .exp-arrow{ display: inline-block; width: 1em; color: var(--muted); font-size: 0.8em; }
+  .supplier-row.excluded > td:not(.check){ opacity: 0.45; }
+
+  .sub-table-wrap{
+    padding: 8px 10px 16px 34px;
+    background: var(--surface-2);
+  }
+  table.sub-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  table.sub-table thead th{ position: static; }
+  table.sub-table th{
+    text-align: left;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.sub-table td{ padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.sub-table tr:last-child td{ border-bottom: none; }
+  table.sub-table td.num, table.sub-table th.num{ text-align: right; font-variant-numeric: tabular-nums; }
+  table.sub-table .mono{ font-family: var(--font-mono); font-size: 0.78rem; }
+
+  .muted-hint{ color: var(--muted); font-size: 0.88rem; margin: 0; }
+  .bates-missing{
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    margin-bottom: 8px;
+  }
+  .bates-missing.outside{ background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+  .bates-missing strong{ font-variant-numeric: tabular-nums; }
+  .bates-summary{ font-size: 0.82rem; color: var(--muted); margin: 0 0 10px; }
+
+  @media (max-width: 640px){
+    .dup-row, .dup-row-head{ grid-template-columns: 1fr; }
+    .controls{ flex-direction: column; align-items: stretch; }
+    .search-box input{ width: 100%; }
+    .sub-table-wrap{ padding-left: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page-head">
+    <div>
+      <h1>Nasima Supplier Invoice Report</h1>
+      <p>Line-item data transcribed from supplier invoices, Bates 1019&ndash;1191, 1479&ndash;1640, 1641&ndash;1821 and 2020&ndash;2126. Filter by date, decide whether to count repeated invoice scans, uncheck a supplier to drop it from the totals, and drill from supplier &rarr; invoice &rarr; line items.</p>
+    </div>
+    <div class="head-meta" id="headMeta">Loading&hellip;</div>
+  </header>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <label for="dateFrom">Invoice date range</label>
+      <div class="date-row">
+        <input type="date" id="dateFrom">
+        <span>&ndash;</span>
+        <input type="date" id="dateTo">
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <label>&nbsp;</label>
+      <button class="reset-link" id="resetDates" type="button">Reset to full range</button>
+    </div>
+    <div class="ctrl-group" style="margin-left:auto;">
+      <label>&nbsp;</label>
+      <label class="dup-toggle" for="dupToggle">
+        <input type="checkbox" id="dupToggle">
+        <span>
+          <span class="dup-label">Include duplicate invoice occurrences</span>
+          <span class="dup-sub">Off = each invoice counted once, even where it was scanned into the production more than once</span>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <div class="dup-banner" id="dupBanner" hidden>
+    <span>&#9888; Duplicate occurrences are currently <strong>included</strong> &mdash; totals may double-count invoices that appear more than once.</span>
+  </div>
+
+  <section class="panel" id="batesLookupPanel">
+    <div class="panel-head">
+      <div>
+        <h2>Find a Bates page</h2>
+        <div class="sub">QC check: confirm a page was captured, or spot one that's missing</div>
+      </div>
+      <div class="search-box">
+        <input type="text" id="batesSearch" placeholder="e.g. 1150 or 1150-1160" inputmode="numeric" autocomplete="off">
+      </div>
+    </div>
+    <div class="panel-body" id="batesLookupResult"></div>
+  </section>
+
+  <div class="cards" id="cards"></div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Data quality: duplicate invoice detection</h2>
+        <div class="sub">How the duplicate checkbox above decides what to drop</div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <p style="margin-top:0; color:var(--muted); font-size:0.88rem;">Some invoices were scanned into the production more than once under different Bates numbers. A row is flagged as a duplicate occurrence when the same supplier and invoice/order number appear again at a separate Bates range with a near-identical set of line items (matched on description + amount). The earliest Bates range is kept as the original; later occurrences are the ones the checkbox adds or removes. Invoices that merely <em>reuse</em> a number for genuinely different items (noted during transcription) are always counted &mdash; they aren't true duplicates.</p>
+      <details class="dup-explain" id="dupDetails">
+        <summary id="dupSummaryLabel">Show the detected duplicate clusters</summary>
+        <div class="dup-list">
+          <div class="dup-row-head"><div>Supplier / Invoice</div><div>Kept (original)</div><div>Dropped (duplicate)</div><div>Lines</div></div>
+          <div id="dupListBody"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Suppliers</h2>
+        <div class="sub" id="supplierSub">&nbsp;</div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <p style="margin-top:0; color:var(--muted); font-size:0.85rem;">Uncheck a supplier to exclude all of its invoices from every total, the duplicate panel and the product list. Click a supplier's name to see its invoices and Bates pages; click an invoice to see its line items.</p>
+      <div class="scroll-area" style="max-height:560px;">
+        <div class="table-scroll">
+          <table id="supplierTable">
+            <thead>
+              <tr>
+                <th class="check-head" style="cursor:default;"><input type="checkbox" id="supplierCheckAll" title="Include or exclude every supplier"></th>
+                <th class="rank-head" data-sort="rank" style="cursor:default;">#</th>
+                <th data-sort="supplier">Supplier <span class="arrow">&#9662;</span></th>
+                <th class="num" data-sort="invCount">Invoices <span class="arrow">&#9662;</span></th>
+                <th class="num" data-sort="lines">Line items <span class="arrow">&#9662;</span></th>
+                <th class="num" data-sort="qty">Total Qty <span class="arrow">&#9662;</span></th>
+                <th class="num" data-sort="amt">Total $ <span class="arrow">&#9662;</span></th>
+              </tr>
+            </thead>
+            <tbody id="supplierBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Products</h2>
+        <div class="sub" id="productSub">&nbsp;</div>
+      </div>
+      <div class="search-box">
+        <input type="search" id="productSearch" placeholder="Search product or item code&hellip;">
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="scroll-area">
+        <div class="table-scroll">
+          <table id="productTable">
+            <thead>
+              <tr>
+                <th class="rank-head" data-sort="rank" style="cursor:default;">#</th>
+                <th data-sort="desc">Product <span class="arrow">&#9662;</span></th>
+                <th class="num" data-sort="qty">Total Qty <span class="arrow">&#9662;</span></th>
+                <th class="num" data-sort="amt">Total $ <span class="arrow">&#9662;</span></th>
+                <th class="num" data-sort="avgPrice">Avg Unit $ <span class="arrow">&#9662;</span></th>
+                <th class="num" data-sort="invCount">Invoices <span class="arrow">&#9662;</span></th>
+              </tr>
+            </thead>
+            <tbody id="productBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">
+    Built from a manual, page-by-page transcription of the supplier invoice PDFs. Dollar figures reflect printed line amounts; a handful of handwritten or partly illegible receipts carry notes in the source data flagging uncertainty. This report runs entirely in your browser &mdash; nothing is uploaded.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var state = {
+    records: [],
+    dateMin: null,
+    dateMax: null,
+    includeDup: false,
+    search: "",
+    productSort: { key: "qty", dir: -1 },
+    supplierSort: { key: "amt", dir: -1 },
+    dupClusters: [],
+    excludedSuppliers: new Set(),
+    expandedSuppliers: new Set(),
+    expandedInvoices: new Set(),
+    batesIndex: {}
+  };
+
+  var BATES_RANGES = [[1019,1191],[1479,1640],[1641,1821],[2020,2126]];
+
+  var fmtMoney = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+  var fmtInt = new Intl.NumberFormat("en-US");
+  var fmtNum2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function $(id){ return document.getElementById(id); }
+
+  function titleCase(s){
+    // keep as-is; descriptions are domain abbreviations, just trim/collapse space
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function loadData(){
+    fetch("./invoice_data.json")
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        state.records = data;
+        init();
+      })
+      .catch(function(err){
+        $("headMeta").textContent = "Failed to load data.";
+        console.error(err);
+      });
+  }
+
+  function init(){
+    state.records.forEach(function(r, i){ r._i = i; });
+    var dates = state.records.map(function(r){ return r.date; }).filter(Boolean).sort();
+    state.dateMin = dates[0];
+    state.dateMax = dates[dates.length - 1];
+    $("dateFrom").min = state.dateMin; $("dateFrom").max = state.dateMax;
+    $("dateTo").min = state.dateMin; $("dateTo").max = state.dateMax;
+    $("dateFrom").value = state.dateMin;
+    $("dateTo").value = state.dateMax;
+
+    buildDupClusters();
+    buildBatesIndex();
+
+    $("headMeta").innerHTML = "<strong>" + fmtInt.format(state.records.length) + "</strong> line items &middot; data spans <strong>" + state.dateMin + "</strong> to <strong>" + state.dateMax + "</strong>";
+
+    $("dateFrom").addEventListener("change", onFilterChange);
+    $("dateTo").addEventListener("change", onFilterChange);
+    $("resetDates").addEventListener("click", function(){
+      $("dateFrom").value = state.dateMin;
+      $("dateTo").value = state.dateMax;
+      onFilterChange();
+    });
+    $("dupToggle").addEventListener("change", function(e){
+      state.includeDup = e.target.checked;
+      $("dupBanner").hidden = !state.includeDup;
+      render();
+    });
+    $("productSearch").addEventListener("input", function(e){
+      state.search = e.target.value.toLowerCase();
+      renderProducts();
+    });
+    $("batesSearch").addEventListener("input", renderBatesLookup);
+    renderBatesLookup();
+
+    document.querySelectorAll("#productTable thead th[data-sort]").forEach(function(th){
+      if (th.dataset.sort === "rank") return;
+      th.addEventListener("click", function(){ setSort("productSort", th.dataset.sort, "productTable"); renderProducts(); });
+    });
+    document.querySelectorAll("#supplierTable thead th[data-sort]").forEach(function(th){
+      if (th.dataset.sort === "rank") return;
+      th.addEventListener("click", function(){ setSort("supplierSort", th.dataset.sort, "supplierTable"); renderSuppliers(); });
+    });
+
+    $("supplierBody").addEventListener("click", function(e){
+      var check = e.target.closest(".supplier-check");
+      if (check){
+        var supplier = check.dataset.supplier;
+        if (check.checked) state.excludedSuppliers.delete(supplier); else state.excludedSuppliers.add(supplier);
+        render();
+        return;
+      }
+      var name = e.target.closest(".supplier-name");
+      if (name){
+        var supplier2 = name.dataset.supplier;
+        if (state.expandedSuppliers.has(supplier2)) state.expandedSuppliers.delete(supplier2); else state.expandedSuppliers.add(supplier2);
+        renderSuppliers();
+        return;
+      }
+      var invName = e.target.closest(".invoice-name");
+      if (invName){
+        var key = invName.dataset.key;
+        if (state.expandedInvoices.has(key)) state.expandedInvoices.delete(key); else state.expandedInvoices.add(key);
+        renderSuppliers();
+        return;
+      }
+    });
+
+    var checkAll = $("supplierCheckAll");
+    checkAll.addEventListener("click", function(e){ e.stopPropagation(); });
+    checkAll.addEventListener("change", function(e){
+      var checked = e.target.checked;
+      var suppliers = {};
+      getDateDupFilteredRecords().forEach(function(r){ suppliers[r.supplier] = true; });
+      Object.keys(suppliers).forEach(function(s){
+        if (checked) state.excludedSuppliers.delete(s); else state.excludedSuppliers.add(s);
+      });
+      render();
+    });
+
+    markInitialSort("productTable", state.productSort);
+    markInitialSort("supplierTable", state.supplierSort);
+
+    render();
+  }
+
+  function markInitialSort(tableId, s){
+    var th = document.querySelector("#" + tableId + ' thead th[data-sort="' + s.key + '"]');
+    if (!th) return;
+    th.classList.add("sorted");
+    var arrow = th.querySelector(".arrow");
+    if (arrow) arrow.innerHTML = s.dir === 1 ? "&#9652;" : "&#9662;";
+  }
+
+  function setSort(stateKey, key, tableId){
+    var s = state[stateKey];
+    if (s.key === key){ s.dir = -s.dir; } else { s.key = key; s.dir = (key === "desc" || key === "supplier") ? 1 : -1; }
+    document.querySelectorAll("#" + tableId + " thead th").forEach(function(th){ th.classList.remove("sorted"); });
+    var activeTh = document.querySelector("#" + tableId + ' thead th[data-sort="' + key + '"]');
+    if (activeTh){ activeTh.classList.add("sorted"); var arrow = activeTh.querySelector(".arrow"); if (arrow) arrow.innerHTML = s.dir === 1 ? "&#9652;" : "&#9662;"; }
+  }
+
+  function onFilterChange(){ render(); }
+
+  function expandBatesClient(b){
+    var pages = [], re = /(\d+)(?:-(\d+))?/g, m;
+    while ((m = re.exec(b || ""))){
+      var start = parseInt(m[1],10), end = m[2] ? parseInt(m[2],10) : start;
+      for (var p = start; p <= end; p++) pages.push(p);
+    }
+    return pages;
+  }
+
+  function buildBatesIndex(){
+    state.batesIndex = {};
+    state.records.forEach(function(r){
+      expandBatesClient(r.bates).forEach(function(p){
+        if (!state.batesIndex[p]) state.batesIndex[p] = [];
+        state.batesIndex[p].push(r);
+      });
+    });
+  }
+
+  function renderBatesLookup(){
+    var raw = $("batesSearch").value.trim();
+    var out = $("batesLookupResult");
+    if (!raw){
+      out.innerHTML = '<p class="muted-hint">Type a Bates number (e.g. 1150) &mdash; or a small range like 1150-1160 &mdash; to see every line item recorded for it, and to find out whether any page was skipped. This looks across the whole dataset, independent of the date range and supplier checkboxes above.</p>';
+      return;
+    }
+
+    var nums = [];
+    var rangeMatch = raw.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (rangeMatch){
+      var a = parseInt(rangeMatch[1],10), b = parseInt(rangeMatch[2],10);
+      if (a > b){ var t = a; a = b; b = t; }
+      for (var p = a; p <= Math.min(b, a + 500); p++) nums.push(p);
+    } else {
+      var single = raw.match(/\d+/);
+      if (single) nums.push(parseInt(single[0],10));
+    }
+    if (!nums.length){
+      out.innerHTML = '<p class="muted-hint">Enter a Bates page number, e.g. 1150.</p>';
+      return;
+    }
+
+    var seen = {}, matches = [];
+    nums.forEach(function(p){
+      (state.batesIndex[p] || []).forEach(function(r){
+        if (!seen[r._i]){ seen[r._i] = true; matches.push(r); }
+      });
+    });
+    var missingPages = nums.filter(function(p){ return !state.batesIndex[p]; });
+
+    var html = "";
+    if (missingPages.length){
+      missingPages.forEach(function(p){
+        var inRange = BATES_RANGES.some(function(rg){ return p >= rg[0] && p <= rg[1]; });
+        html += '<div class="bates-missing' + (inRange ? '' : ' outside') + '"><strong>Bates ' + p + '</strong> &mdash; ' +
+          (inRange
+            ? 'no line items recorded for this page. It was most likely a non-priced document (packing slip, blank page, bill of lading, account statement, etc.) that was intentionally skipped &mdash; worth a quick look at the source PDF if you want certainty.'
+            : 'outside the four ranges this report covers (1019&ndash;1191, 1479&ndash;1640, 1641&ndash;1821, 2020&ndash;2126).') +
+          '</div>';
+      });
+    }
+    if (matches.length){
+      matches.sort(function(a,b){ return String(a.bates).localeCompare(String(b.bates), undefined, { numeric: true }); });
+      html += '<p class="bates-summary">' + fmtInt.format(matches.length) + ' line item(s) found' + (nums.length > 1 ? ' across the pages searched' : '') + '.</p>' +
+        '<table class="sub-table"><thead><tr><th>Bates</th><th>Supplier</th><th>Invoice #</th><th>Description</th><th class="num">Qty</th><th class="num">Unit $</th><th class="num">Amount</th></tr></thead><tbody>' +
+        matches.map(function(r){
+          return '<tr>' +
+            '<td class="mono">' + escapeHtml(r.bates) + '</td>' +
+            '<td>' + escapeHtml(r.supplier) + '</td>' +
+            '<td class="mono">' + escapeHtml(r.inv) + (r.dup ? ' <span class="pill dup">duplicate</span>' : '') + '</td>' +
+            '<td>' + escapeHtml(r.desc) + '</td>' +
+            '<td class="num">' + fmtQty(r.qty) + '</td>' +
+            '<td class="num">' + (r.price != null ? fmtNum2.format(r.price) : "–") + '</td>' +
+            '<td class="num">' + (r.amt != null ? fmtMoney.format(r.amt) : "–") + '</td>' +
+          '</tr>';
+        }).join("") +
+        '</tbody></table>';
+    } else if (!missingPages.length){
+      html += '<p class="muted-hint">No results.</p>';
+    }
+    out.innerHTML = html;
+  }
+
+  function getDateDupFilteredRecords(){
+    var from = $("dateFrom").value || state.dateMin;
+    var to = $("dateTo").value || state.dateMax;
+    return state.records.filter(function(r){
+      if (!r.date) return false;
+      if (r.date < from || r.date > to) return false;
+      if (r.dup && !state.includeDup) return false;
+      return true;
+    });
+  }
+
+  function getFilteredRecords(){
+    return getDateDupFilteredRecords().filter(function(r){
+      return !state.excludedSuppliers.has(r.supplier);
+    });
+  }
+
+  function fmtQty(q){
+    if (q == null) return "–";
+    return (Math.abs(q - Math.round(q)) < 1e-9) ? fmtInt.format(Math.round(q)) : fmtNum2.format(q);
+  }
+
+  function buildDupClusters(){
+    var map = {};
+    state.records.forEach(function(r){
+      if (!r.dup || !r.dup_of) return;
+      var key = r.supplier + " | " + r.inv;
+      if (!map[key]) map[key] = { supplier: r.supplier, inv: r.inv, kept: r.dup_of, droppedBates: {}, lines: 0 };
+      map[key].droppedBates[r.bates] = true;
+      map[key].lines += 1;
+    });
+    state.dupClusters = Object.keys(map).map(function(k){
+      var c = map[k];
+      var droppedList = Object.keys(c.droppedBates);
+      var droppedMin = droppedList.map(function(b){ var m = b.match(/\d+/); return m ? parseInt(m[0],10) : 0; });
+      var lo = Math.min.apply(null, droppedMin), hi = Math.max.apply(null, droppedMin);
+      c.droppedLabel = lo === hi ? String(lo) : (lo + "–" + hi);
+      return c;
+    }).sort(function(a,b){ return b.lines - a.lines; });
+  }
+
+  function renderDupPanel(){
+    var body = $("dupListBody");
+    var totalDupRows = state.records.filter(function(r){ return r.dup; }).length;
+    var totalDupAmt = state.records.filter(function(r){ return r.dup; }).reduce(function(s,r){ return s + (r.amt||0); }, 0);
+    $("dupSummaryLabel").textContent = "Show the " + state.dupClusters.length + " detected duplicate clusters (" + fmtInt.format(totalDupRows) + " rows, " + fmtMoney.format(totalDupAmt) + ")";
+    body.innerHTML = state.dupClusters.map(function(c){
+      return '<div class="dup-row">' +
+        '<div>' + escapeHtml(c.supplier) + '<br><span class="mono">' + escapeHtml(c.inv) + '</span></div>' +
+        '<div class="mono">Bates ' + escapeHtml(c.kept) + '</div>' +
+        '<div class="mono">Bates ' + escapeHtml(c.droppedLabel) + '</div>' +
+        '<div>' + c.lines + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+
+  function render(){
+    renderCards();
+    renderDupPanel();
+    renderProducts();
+    renderSuppliers();
+  }
+
+  function renderCards(){
+    var rows = getFilteredRecords();
+    var totalAmt = 0, totalQty = 0;
+    var invoices = {}, suppliers = {}, products = {};
+    rows.forEach(function(r){
+      totalAmt += (r.amt || 0);
+      totalQty += (r.qty || 0);
+      invoices[r.supplier + "|" + r.inv] = true;
+      suppliers[r.supplier] = true;
+      products[titleCase(r.desc).toLowerCase()] = true;
+    });
+    var cards = [
+      { label: "Total spend", value: fmtMoney.format(totalAmt), accent: true },
+      { label: "Total quantity", value: fmtInt.format(Math.round(totalQty)) },
+      { label: "Line items", value: fmtInt.format(rows.length) },
+      { label: "Distinct invoices", value: fmtInt.format(Object.keys(invoices).length) },
+      { label: "Distinct suppliers", value: fmtInt.format(Object.keys(suppliers).length) },
+      { label: "Distinct products", value: fmtInt.format(Object.keys(products).length) }
+    ];
+    $("cards").innerHTML = cards.map(function(c){
+      return '<div class="card' + (c.accent ? ' accent' : '') + '"><div class="label">' + c.label + '</div><div class="value">' + c.value + '</div></div>';
+    }).join("");
+  }
+
+  function renderProducts(){
+    var rows = getFilteredRecords();
+    var map = {};
+    rows.forEach(function(r){
+      var key = titleCase(r.desc).toLowerCase();
+      if (!map[key]) map[key] = { desc: titleCase(r.desc), qty: 0, amt: 0, invSet: {}, priceSum: 0, priceCount: 0 };
+      var p = map[key];
+      p.qty += (r.qty || 0);
+      p.amt += (r.amt || 0);
+      p.invSet[r.supplier + "|" + r.inv] = true;
+      if (r.price != null){ p.priceSum += r.price; p.priceCount += 1; }
+    });
+    var list = Object.keys(map).map(function(k){
+      var p = map[k];
+      return {
+        desc: p.desc,
+        qty: p.qty,
+        amt: p.amt,
+        avgPrice: p.priceCount ? (p.priceSum / p.priceCount) : null,
+        invCount: Object.keys(p.invSet).length
+      };
+    });
+
+    if (state.search){
+      list = list.filter(function(p){ return p.desc.toLowerCase().indexOf(state.search) !== -1; });
+    }
+
+    var s = state.productSort;
+    list.sort(function(a,b){
+      if (s.key === "desc") return s.dir * a.desc.localeCompare(b.desc);
+      return s.dir * ((a[s.key]||0) - (b[s.key]||0));
+    });
+
+    $("productSub").textContent = fmtInt.format(list.length) + " distinct products in the current filter";
+    $("productBody").innerHTML = list.map(function(p, i){
+      return '<tr>' +
+        '<td class="rank">' + (i+1) + '</td>' +
+        '<td>' + escapeHtml(p.desc) + '</td>' +
+        '<td class="num">' + fmtInt.format(Math.round(p.qty)) + '</td>' +
+        '<td class="num">' + fmtMoney.format(p.amt) + '</td>' +
+        '<td class="num">' + (p.avgPrice != null ? fmtNum2.format(p.avgPrice) : '&ndash;') + '</td>' +
+        '<td class="num">' + p.invCount + '</td>' +
+      '</tr>';
+    }).join("") || '<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:24px;">No products match this filter.</td></tr>';
+  }
+
+  function renderSuppliers(){
+    var rows = getDateDupFilteredRecords();
+    var map = {};
+    rows.forEach(function(r){
+      if (!map[r.supplier]) map[r.supplier] = { supplier: r.supplier, qty: 0, amt: 0, lines: 0, invSet: {} };
+      var s = map[r.supplier];
+      s.qty += (r.qty || 0);
+      s.amt += (r.amt || 0);
+      s.lines += 1;
+      s.invSet[r.inv] = true;
+    });
+    var list = Object.keys(map).map(function(k){
+      var s = map[k];
+      return { supplier: s.supplier, qty: s.qty, amt: s.amt, lines: s.lines, invCount: Object.keys(s.invSet).length };
+    });
+
+    var srt = state.supplierSort;
+    list.sort(function(a,b){
+      if (srt.key === "supplier") return srt.dir * a.supplier.localeCompare(b.supplier);
+      return (srt.dir === 1 ? 1 : -1) * ((a[srt.key]||0) - (b[srt.key]||0));
+    });
+
+    var includedCount = list.filter(function(s){ return !state.excludedSuppliers.has(s.supplier); }).length;
+    $("supplierSub").textContent = fmtInt.format(list.length) + " suppliers in the current filter · " + fmtInt.format(includedCount) + " included in the totals below";
+
+    $("supplierBody").innerHTML = list.map(function(s, i){
+      var excluded = state.excludedSuppliers.has(s.supplier);
+      var expanded = state.expandedSuppliers.has(s.supplier);
+      var row = '<tr class="supplier-row' + (excluded ? ' excluded' : '') + '">' +
+        '<td class="check"><input type="checkbox" class="supplier-check" data-supplier="' + escapeHtml(s.supplier) + '"' + (excluded ? '' : ' checked') + '></td>' +
+        '<td class="rank">' + (i+1) + '</td>' +
+        '<td class="supplier-name" data-supplier="' + escapeHtml(s.supplier) + '"><span class="exp-arrow">' + (expanded ? '&#9662;' : '&#9656;') + '</span>' + escapeHtml(s.supplier) + '</td>' +
+        '<td class="num">' + s.invCount + '</td>' +
+        '<td class="num">' + fmtInt.format(s.lines) + '</td>' +
+        '<td class="num">' + fmtInt.format(Math.round(s.qty)) + '</td>' +
+        '<td class="num">' + fmtMoney.format(s.amt) + '</td>' +
+      '</tr>';
+      if (expanded){
+        row += '<tr class="sub-row"><td colspan="7"><div class="sub-table-wrap">' + renderInvoiceSubtable(s.supplier) + '</div></td></tr>';
+      }
+      return row;
+    }).join("") || '<tr><td colspan="7" style="color:var(--muted); text-align:center; padding:24px;">No suppliers in this filter.</td></tr>';
+
+    var allBox = $("supplierCheckAll");
+    var anyExcluded = list.some(function(s){ return state.excludedSuppliers.has(s.supplier); });
+    var allExcluded = list.length > 0 && list.every(function(s){ return state.excludedSuppliers.has(s.supplier); });
+    // When some (but not all) are excluded, leave the box unchecked-but-indeterminate so the
+    // natural next click (which always flips `checked`) moves to "select all", not "select none".
+    allBox.checked = !anyExcluded;
+    allBox.indeterminate = anyExcluded && !allExcluded;
+  }
+
+  function renderInvoiceSubtable(supplier){
+    var rows = getDateDupFilteredRecords().filter(function(r){ return r.supplier === supplier; });
+    var map = {};
+    rows.forEach(function(r){
+      if (!map[r.inv]) map[r.inv] = { inv: r.inv, batesSet: {}, dateSet: {}, qty: 0, amt: 0, lines: 0, hasDup: false };
+      var o = map[r.inv];
+      o.batesSet[r.bates] = true;
+      if (r.date) o.dateSet[r.date] = true;
+      o.qty += (r.qty || 0);
+      o.amt += (r.amt || 0);
+      o.lines += 1;
+      if (r.dup) o.hasDup = true;
+    });
+    var list = Object.keys(map).map(function(k){
+      var o = map[k];
+      var bates = Object.keys(o.batesSet).sort();
+      var dates = Object.keys(o.dateSet).sort();
+      return { inv: o.inv, bates: bates.join(", "), date: dates[0] || "–", qty: o.qty, amt: o.amt, lines: o.lines, hasDup: o.hasDup };
+    }).sort(function(a,b){ return b.amt - a.amt; });
+
+    var rowsHtml = list.map(function(o){
+      var key = supplier + " | " + o.inv;
+      var expanded = state.expandedInvoices.has(key);
+      var r = '<tr class="invoice-row">' +
+        '<td class="invoice-name" data-key="' + escapeHtml(key) + '"><span class="exp-arrow">' + (expanded ? '&#9662;' : '&#9656;') + '</span>' + escapeHtml(o.inv) + (o.hasDup ? ' <span class="pill dup">duplicate</span>' : '') + '</td>' +
+        '<td class="mono">Bates ' + escapeHtml(o.bates) + '</td>' +
+        '<td>' + escapeHtml(o.date) + '</td>' +
+        '<td class="num">' + o.lines + '</td>' +
+        '<td class="num">' + fmtQty(o.qty) + '</td>' +
+        '<td class="num">' + fmtMoney.format(o.amt) + '</td>' +
+      '</tr>';
+      if (expanded){
+        r += '<tr class="sub-row"><td colspan="6"><div class="sub-table-wrap">' + renderLineItemSubtable(supplier, o.inv) + '</div></td></tr>';
+      }
+      return r;
+    }).join("");
+
+    return '<table class="sub-table"><thead><tr><th>Invoice / Order #</th><th>Bates</th><th>Date</th><th class="num">Lines</th><th class="num">Qty</th><th class="num">Total $</th></tr></thead><tbody>' +
+      (rowsHtml || '<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:14px;">No invoices.</td></tr>') +
+      '</tbody></table>';
+  }
+
+  function renderLineItemSubtable(supplier, inv){
+    var rows = getDateDupFilteredRecords().filter(function(r){ return r.supplier === supplier && r.inv === inv; })
+      .sort(function(a,b){ return String(a.bates||"").localeCompare(String(b.bates||""), undefined, { numeric: true }); });
+    var rowsHtml = rows.map(function(r){
+      return '<tr>' +
+        '<td class="mono">' + escapeHtml(r.bates || "") + '</td>' +
+        '<td class="mono">' + escapeHtml(r.code || "") + '</td>' +
+        '<td>' + escapeHtml(r.desc || "") + (r.dup ? ' <span class="pill dup">duplicate</span>' : '') + '</td>' +
+        '<td class="num">' + fmtQty(r.qty) + '</td>' +
+        '<td class="num">' + (r.price != null ? fmtNum2.format(r.price) : "–") + '</td>' +
+        '<td class="num">' + (r.amt != null ? fmtMoney.format(r.amt) : "–") + '</td>' +
+        '<td>' + (r.notes ? escapeHtml(r.notes) : "") + '</td>' +
+      '</tr>';
+    }).join("");
+    return '<table class="sub-table"><thead><tr><th>Bates</th><th>Code</th><th>Description</th><th class="num">Qty</th><th class="num">Unit $</th><th class="num">Amount</th><th>Notes</th></tr></thead><tbody>' +
+      (rowsHtml || '<tr><td colspan="7" style="color:var(--muted); text-align:center; padding:14px;">No line items.</td></tr>') +
+      '</tbody></table>';
+  }
+
+  loadData();
+})();
+</script>
+</body>
+</html>

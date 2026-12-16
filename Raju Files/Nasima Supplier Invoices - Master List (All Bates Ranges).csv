@@ -1,0 +1,187 @@
+Page(s),Supplier Name,Invoice / Order Number,Repeat?,Also Appears At
+1019,Dewan Fragrances Inc,73874,Yes,1641
+1020,Azmere USA Inc,271968,Yes,1642
+1021,Sahar Perfumes Outlet (SAHAR),INV-2490,Yes,1643
+1022-1039,Perfume Center of America,I00105577,Yes,1644-1661
+1053-1070,Perfume Center of America,I00096530,Yes,"1492-1509; 1676-1693"
+1071,USA Feilong Int'l Trading Corp,11571,Yes,"1510; 1694"
+1075,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 1/27/20",Yes,"1479-1480; 1699"
+1076,M R A Fragrances Inc,"Sales Order #32__ (number partly obscured)",Yes,"1481 (clear: #32608); 1700"
+1077,Fragrance Forever Inc,"07379 (handwritten receipt)",Yes,"1482; 1701"
+1078,Dewan Fragrances Inc,73037,Yes,"1483; 1702"
+1079,Saher USA Inc,"09745 (handwritten receipt)",Yes,"1484; 1703"
+1080,Saher USA Inc,5895,Yes,"1485; 1704"
+1081,Saher USA Inc,"Statement, not an invoice - references invoices #5850 #5876 #5895",Yes,"1486; 1705"
+1082,Azmere USA Inc,"Sales Receipt (no number)",Possible,1487 (same wording, no date to confirm)
+1083,USA Feilong Int'l Trading Corp,11930,Yes,"1488; 1707"
+1084,Dewan Fragrances Inc,75336,Yes,"1489; 1708"
+1085-1086,Sahar Perfumes Outlet (SAHAR),INV-2375,Yes,"1490-1491; 1709-1710"
+1087-1088,Sahar Perfumes Outlet (SAHAR),INV-2971,Yes,1712-1713
+1089,Dewan Fragrances Inc,74828,Yes,1714
+1091,Sushmaa Intl Inc,45322,Yes,"1716 (marked ""Duplicate"" on the document itself)"
+1092,Saher USA Inc,5522,Yes,1717
+1093,Azmere USA Inc,270287,Yes,"1718; 2031"
+1094,M R A Fragrances Inc,Sales Order #28538,Yes,1719
+1095,Dewan Fragrances Inc,67398,Yes,1720
+1096,M R A Fragrances Inc,Sales Order #28620,Yes,1721
+1097,Dewan Fragrances Inc,62789,Yes,1722
+1098,Dewan Fragrances Inc,63378,Yes,1723
+1099,Azmere USA Inc,265659,Yes,1724
+1100-1101,"(no supplier letterhead)","Proforma Invoice - no number, dated 4/9/2019",Yes,1725-1726
+1102-1113,Perfume Center of America,I00096529,Yes,1728-1739
+"1123-1136 (dup. page at 1137)",Perfume Center of America,I00097137,Yes,1750-1763
+1148,USA Feilong Int'l Trading Corp,11686,Yes,"1570; 1776"
+1149-1175,Perfume Center of America,I00104601,Yes,"1542-1568; 1777-1803"
+1177-1178,R.S.A Fragrance Inc,"3177 (handwritten receipt)",Yes,"1806-1807; 2046"
+1179,Saher USA Inc,6854,Yes,"1808; 2045"
+1180,Saher USA Inc,7833,Yes,"1809; 2043"
+1181,Puny Corp,"10940 (handwritten receipt)",Yes,"1810; 2043"
+1182-1186,B&S Fragrances and Cosmetics Inc,00031643,Yes,1811-1815
+1187,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 12/12/19",Yes,"1816; 2049"
+1188,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 12/16",Yes,"1817 (12/16/20); 2048 (12/16/20)"
+1479-1480,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 1/27/20",Yes,"1075; 1699"
+1481,M R A Fragrances Inc,Sales Order #32608,Yes,"1076; 1700"
+1482,Fragrance Forever Inc,07379,Yes,"1077; 1701"
+1483,Dewan Fragrances Inc,73037,Yes,"1078; 1702"
+1484,Saher USA Inc,"09745 (handwritten receipt)",Yes,"1079; 1703"
+1485,Saher USA Inc,5895,Yes,"1080; 1704"
+1486,Saher USA Inc,"Statement, not an invoice - references invoices #5850 #5876 #5895",Yes,"1081; 1705"
+1487,Azmere USA Inc,"Sales Receipt (no number)",Possible,1082 (same wording, no date to confirm)
+1488,USA Feilong Int'l Trading Corp,11930,Yes,"1083; 1707"
+1489,Dewan Fragrances Inc,75336,Yes,"1084; 1708"
+1490-1491,Sahar Perfumes Outlet (SAHAR),INV-2375,Yes,"1085-1086; 1709-1710"
+1492-1509,Perfume Center of America,I00096530,Yes,"1053-1070; 1676-1693"
+1510,USA Feilong Int'l Trading Corp,11571,Yes,"1071; 1694"
+1514-1519,B&S Fragrances and Cosmetics Inc,00023041,No,
+1520,Dewan Fragrances Inc,56743,No,
+1521,M R A Fragrances Inc,Sales Order #21013,No,
+1523,ScentCity Inc,10622,No,
+1524,ScentCity Inc,10660,No,
+1525,ScentCity Inc,10675,No,
+1526,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 12/16/18",No,
+1527,M R A Fragrances Inc,Sales Order #23082,No,
+1528,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 12/17/18",No,
+1531,Dewan Fragrances Inc,59883,No,
+1532,Dewan Fragrances Inc,60327,No,
+1533,Popular Packaging,1431,No,
+1534,Azmere USA Inc,"Sales Receipt (no number), dated 12/16/2018",No,
+1535,Dewan Fragrances Inc,59648,No,
+1536,Dewan Fragrances Inc,51492,No,
+1537,SK Global Trading Inc,"133821 (handwritten receipt, overlapping with a Perfume Americana 2018 invoice #50339 scanned underneath)",No,
+1538,Dewan Fragrances Inc,59372,No,
+1539,M R A Fragrances Inc,Sales Receipt #25098,No,
+1540,Azmere USA Inc,"Sales Receipt (no number), dated 12/14/2018",No,
+1542-1568,Perfume Center of America,I00104601,Yes,"1149-1175; 1777-1803"
+1570,USA Feilong Int'l Trading Corp,11686,Yes,"1148; 1776"
+1571,Dewan Fragrances Inc,50213,No,
+1572,Dewan Fragrances Inc,50223,No,
+1577,Azmere USA Inc,"Sales Receipt (no number), dated 1/24/2018",No,
+1578,M R A Fragrances Inc,Sales Order #14758,No,
+1579,Dewan Fragrances Inc,48127,No,
+1580,ScentCity Inc,9406,No,
+1582-1588,Perfume Center of America,I00029148,No,
+1599-1609,Perfume Center of America,I00115021,No,
+1610,Azmere USA Inc,"Sales Receipt (no number), dated 7/4/2020",No,
+1611,Saher USA Inc,8653,No,
+1612,Dewan Fragrances Inc,74189,No,
+1613,M R A Fragrances Inc,Sales Order #33682,No,
+1614,Dewan Fragrances Inc,74101,No,
+1615,Saher USA Inc,8694,No,
+1616,Dewan Fragrances Inc,74534,No,
+1617,Dewan Fragrances Inc,74691,No,
+1618,Dewan Fragrances Inc,74628,No,
+1619,Sushmaa Intl Inc,45617,No,
+1620,ScentCity Inc,11259,No,
+1621,ScentCity Inc,11244,No,
+1623,USA Feilong Int'l Trading Corp,11956,No,
+1624,Sushmaa Intl Inc,45594,No,
+1625,Sushmaa Intl Inc,45502,No,
+1627-1628,Sahar Perfumes Outlet (SAHAR),Invoice #5319,No,
+1629-1631,Sahar Perfumes Outlet (SAHAR),Invoice #5347,No,
+1633-1634,Sahar Perfumes Outlet (SAHAR),Invoice #5375,No,
+1635-1636,Sahar Perfumes Outlet (SAHAR),Invoice #5287,No,
+1638,Azmere USA Inc,"Sales Receipt (no number), dated 6/12/2020",No,
+1639,Azmere USA Inc,"Sales Receipt (no number), dated 6/11/2020",Yes,1706
+1640,M R A Fragrances Inc,Sales Order #26034,No,
+1641,Dewan Fragrances Inc,73874,Yes,1019
+1642,Azmere USA Inc,271968,Yes,1020
+1643,Sahar Perfumes Outlet (SAHAR),INV-2490,Yes,1021
+1644-1661,Perfume Center of America,I00105577,Yes,1022-1039
+1676-1693,Perfume Center of America,I00096530,Yes,"1053-1070; 1492-1509"
+1694,USA Feilong Int'l Trading Corp,11571,Yes,"1071; 1510"
+1699,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 1/27/20",Yes,"1075; 1479-1480"
+1700,M R A Fragrances Inc,"Sales Order #32... (number cut off at page edge), dated 1/14/2020",Yes,"1076; 1481 (clear: #32608)"
+1701,Fragrance Forever Inc,"07379 (handwritten receipt)",Yes,"1077; 1482"
+1702,Dewan Fragrances Inc,73037,Yes,"1078; 1483"
+1703,Saher USA Inc,"09745 (handwritten receipt)",Yes,"1079; 1484"
+1704,Saher USA Inc,5895,Yes,"1080; 1485"
+1705,Saher USA Inc,"Statement, not an invoice - references invoices #5850 #5876 #5895",Yes,"1081; 1486"
+1706,Azmere USA Inc,"Sales Receipt (no number), dated 6/11/2020",Yes,1639
+1707,USA Feilong Int'l Trading Corp,11930,Yes,"1083; 1488"
+1708,Dewan Fragrances Inc,75336,Yes,"1084; 1489"
+1709-1710,Sahar Perfumes Outlet (SAHAR),INV-2375,Yes,"1085-1086; 1490-1491"
+1712-1713,Sahar Perfumes Outlet (SAHAR),INV-2971,Yes,1087-1088
+1714,Dewan Fragrances Inc,74828,Yes,1089
+1716,Sushmaa Intl Inc,"45322 (marked Duplicate)",Yes,"1091 (document itself is marked ""Duplicate"")"
+1717,Saher USA Inc,5522,Yes,1092
+1718,Azmere USA Inc,270287,Yes,"1093; 2031"
+1719,M R A Fragrances Inc,Sales Order #28538,Yes,1094
+1720,Dewan Fragrances Inc,67398,Yes,1095
+1721,M R A Fragrances Inc,Sales Order #28620,Yes,1096
+1722,Dewan Fragrances Inc,62789,Yes,1097
+1723,Dewan Fragrances Inc,63378,Yes,1098
+1724,Azmere USA Inc,265659,Yes,1099
+1725-1726,"Supplier not identified (no letterhead name shown)","Performa Invoice, dated 4/9/2019",Yes,1100-1101
+1728-1739,Perfume Center of America,I00096529,Yes,1102-1113
+1750-1763,Perfume Center of America,I00097137,Yes,"1123-1136 (dup. page at 1137)"
+1776,USA Feilong Int'l Trading Corp,11686,Yes,"1148; 1570"
+1777-1803,Perfume Center of America,I00104601,Yes,"1149-1175; 1542-1568"
+1806-1807,R.S.A Fragrance Inc,"3177 (handwritten receipt)",Yes,"1177-1178; 2046"
+1808,Saher USA Inc,6854,Yes,"1179; 2045"
+1809,Saher USA Inc,7833,Yes,"1180; 2043"
+1810,Puny Corp,"10940 (handwritten receipt)",Yes,"1181; 2043"
+1811-1815,B&S Fragrances and Cosmetics Inc,00031643,Yes,1182-1186
+1816,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 12/12/19",Yes,"1187; 2049"
+1817,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 12/16/20",Yes,"1188 (12/16); 2048"
+2020,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 2/12/16",No,
+2021,Perfume Center of America,0280780-IN,No,
+2023,R.K. Fragrances Inc,22165,No,
+2024,Dewan Fragrances Inc,62132,No,
+2025,Dewan Fragrances Inc,62500,No,
+2027,ScentCity Inc,11198,No,
+2028,USA Feilong Int'l Trading Corp,10617,No,
+2029,Azmere USA Inc,264620,No,
+2030,M R A Fragrances Inc,Sales Order #27613,No,
+2031,Azmere USA Inc,270287,Yes,"1093; 1718",
+2033,Azmere USA Inc,267420,No,
+2034,USA Feilong Int'l Trading Corp,"invoice # illegible/torn, dated 4/30/2019",No,
+2038,M R A Fragrances Inc,Sales Order #17477,No,
+2039,Dewan Fragrances Inc,47987,No,
+2040,Dewan Fragrances Inc,48017,No,
+2041,M R A Fragrances Inc,Sales Order #14605,No,
+2043,Puny Corp,"10940 (handwritten receipt, dated 11/2/19)",Yes,"1181; 1810",
+2043,Saher USA Inc,7833,Yes,"1180; 1809",
+2045,Saher USA Inc,6854,Yes,"1179; 1808",
+2046,R.S.A Fragrance Inc,"3177 (handwritten receipt, dated 8/14/19)",Yes,"1177-1178; 1806-1807",
+2048,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 12/16/20",Yes,"1188; 1817",
+2049,Liberty Paper & Plastics Inc,"no invoice # - handwritten receipt, dated 12/12/19",Yes,"1187; 1816",
+2050,Dewan Fragrances Inc,38614,No,
+2051,Azmere USA Inc,"Sales Receipt (no number), dated 5/3/2017",No,
+2052,M R A Fragrances Inc,Sales Order #14243,No,
+2053,Azmere USA Inc,247039,No,
+2054,Dewan Fragrances Inc,"41792 (marked Duplicate)",No,"(document itself is marked ""Duplicate""; no other Bates range match found)"
+2055,M R A Fragrances Inc,Sales Order #10963,No,
+2056-2069,Perfume Center of America,I00017958,No,
+2070-2079,Perfume Center of America,I00014519,Yes,"2085-2094 (same invoice scanned twice within this same Bates range)"
+2080,ScentCity Inc,8478,No,
+2081,Much Finer Perfume USA Inc,"0000271 (handwritten statement, dated 8/16/17)",No,
+2082,ScentCity Inc,8545,No,
+2082,SK Global Trading Inc,"33519 (handwritten receipt, dated 8/19/17)",No,
+2083-2084,B&S Fragrances and Cosmetics Inc,00023490,No,
+2085-2094,Perfume Center of America,I00014519,Yes,"2070-2079 (same invoice scanned twice within this same Bates range)"
+2095,Perfume Americana 2017,"33729 (marked Duplicate)",No,"(document itself is marked ""Duplicate""; no other Bates range match found)"
+2096,Perfume Americana 2017,33782,No,
+2097,Azmere USA Inc,237660,No,
+2099-2105,Perfume Center of America,I00010945,No,
+2106,Vice Versa Traders LLC,1040,No,
+2108-2123,Perfume Center of America,I00010584,No,
